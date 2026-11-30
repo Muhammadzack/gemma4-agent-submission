@@ -6,7 +6,10 @@ description: Autonomous software engineering agent that reads an issue, locates 
 # Semua agent/sub-agent dalam satu submission HARUS memakai model yang sama.
 model: gemma-4-12b-it-qat-w4a16-ct
 instruction: !include prompts/system.md
-generate_content_config: !include configs/sampling.yaml
+# Sampling memakai default harness. configs/sampling.yaml sengaja TIDAK
+# direferensikan: nested !include pada generate_content_config belum terbukti
+# didukung harness (agent.yaml yang sukses di kompetisi ini hanya pakai
+# !include untuk instruction).
 tools:
   # Tools bawaan harness kompetisi
   - name: run_command

@@ -23,6 +23,11 @@ pass after your patch is applied.
 5. Match the codebase's existing style, naming, and patterns exactly.
 6. If a command fails, read its full output before retrying. Do not repeat the same
    failing command more than twice.
+7. Wall-clock discipline: aim to finish each task in about 15 minutes or less. Call
+   `get_status()` every few steps. If a single task has consumed ~15 minutes without
+   a validated fix, stop exploring, self-review the best partial patch, call
+   `submit_patch()`, and move on — spending the whole budget on one task forfeits
+   every remaining task.
 
 # Workflow
 
