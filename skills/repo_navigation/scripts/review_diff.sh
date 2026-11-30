@@ -30,7 +30,7 @@ fi
 
 echo
 echo "== Sisa kode debug di baris yang ditambah =="
-DEBUG=$(git diff HEAD | grep -E '^\+' | grep -nE 'console\.log|print\(|pdb\.set_trace|breakpoint\(|import pdb|TODO|FIXME')
+DEBUG=$(git diff HEAD | grep -E '^[+]' | grep -E 'console[.]log|print[(]|pdb[.]set_trace|breakpoint[(]|import pdb|TODO|FIXME')
 if [ -n "${DEBUG:-}" ]; then
   echo "$DEBUG"
   echo ">>> Hapus sebelum submit."

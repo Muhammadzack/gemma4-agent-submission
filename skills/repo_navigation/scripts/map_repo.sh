@@ -14,7 +14,8 @@ for f in package.json pyproject.toml setup.py setup.cfg requirements.txt \
 done
 echo
 echo "== Largest source dirs (file counts) =="
-find . -type d \( -name node_modules -o -name .git -o -name vendor -o -name dist \
-  -o -name build \) -prune -o -type f \( -name '*.py' -o -name '*.js' -o -name '*.ts' \
-  -o -name '*.java' -o -name '*.go' -o -name '*.rs' -o -name '*.c' -o -name '*.cpp' \) \
-  -print 2>/dev/null | xargs -I{} dirname {} 2>/dev/null | sort | uniq -c | sort -rn | head -10
+find . -type f \
+  | grep -E '[.](py|js|ts|jsx|tsx|java|go|rs|c|cpp|rb|php)$' \
+  | grep -v '/[.]git/' | grep -v '/node_modules/' \
+  | grep -v '/vendor/' | grep -v '/dist/' | grep -v '/build/' \
+  | xargs -n1 dirname 2>/dev/null | sort | uniq -c | sort -rn | head -10

@@ -13,7 +13,7 @@ TAIL_LINES=60
 run_and_tail() {
   out=$("$@" 2>&1)
   rc=$?
-  printf '%s\n' "$out" | tail -"$TAIL_LINES"
+  echo "$out" | tail -"$TAIL_LINES"
   return "$rc"
 }
 
