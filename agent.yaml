@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/google/adk-python/refs/heads/main/src/google/adk/agents/config_schemas/AgentConfig.json
+name: swe_agent
+description: Autonomous software engineering agent that reads an issue, locates the relevant code in the repository, applies a minimal fix, and submits the patch.
+# Ganti varian di sini kalau mau ikut bonus Small Model:
+#   gemma-4-e4b-it-qat-w4a16-ct  atau  gemma-4-e2b-it-qat-w4a16-ct
+# Semua agent/sub-agent dalam satu submission HARUS memakai model yang sama.
+model: gemma-4-12b-it-qat-w4a16-ct
+instruction: !include prompts/system.md
+generate_content_config: !include configs/sampling.yaml
+tools:
+  # Tools bawaan harness kompetisi
+  - name: run_command
+  - name: read_file
+  - name: edit_file
+  - name: write_file
+  - name: submit_patch
+  - name: get_status
+  - name: get_code_neighbors
+  - name: search_similar_code
+  - name: get_code_subgraph
+  - name: run_skill_script
+  - name: load_skill_resource
+  # Sub-agent analisis read-only (AgentTool)
+  - name: AgentTool
+    args:
+      agent: sub_agents/code_analyzer.yaml
+      skip_summarization: true

@@ -1,0 +1,5 @@
+# Parameter sampling untuk semua agent. Dimuat via !include dari agent.yaml.
+temperature: 0.2
+top_p: 0.95
+top_k: 40
+max_output_tokens: 8192
