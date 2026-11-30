@@ -9,9 +9,9 @@ Kerangka `submission.zip` untuk kompetisi
 |---|---|
 | `agent.yaml` | Root Agent Config ADK: model, instruction (via `!include`), sampling config, tools harness, dan sub-agent `code_analyzer` sebagai AgentTool |
 | `configs/sampling.yaml` | Temperature/top_p/top_k/max_output_tokens — dimuat via `!include` |
-| `prompts/system.md` | Instruksi utama agen SWE: aturan keras (wajib `submit_patch()`, diff minimal, jangan ubah test) + alur kerja 6 fase dengan alokasi waktu |
+| `prompts/system.md` | Instruksi utama agen SWE: aturan keras (wajib `submit_patch()`, diff minimal, jangan ubah test) + alur kerja 6 fase dengan alokasi waktu, tangga "salvage" saat fix macet, dan self-review diff sebelum submit |
 | `sub_agents/code_analyzer.yaml` | Sub-agent read-only untuk pemetaan repo (graph tools + grep baca-saja), `include_contents: none` agar konteks tetap kecil |
-| `skills/repo_navigation/` | SKILL.md + 2 script bash (`find_symbol.sh`, `map_repo.sh`) + resource heuristik navigasi repo |
+| `skills/repo_navigation/` | SKILL.md + 4 script bash (`map_repo.sh`, `find_symbol.sh`, `run_tests.sh`, `review_diff.sh`) + resource heuristik navigasi repo (termasuk tabel perintah test per bahasa dan pola bug umum) |
 | `package.py` | Mengemas semuanya jadi `submission.zip` dengan `agent.yaml` di root |
 
 ## Langkah mengirim
